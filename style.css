@@ -637,3 +637,41 @@ footer {
     color: #4ade80;
     background: #14532d;
 }
+
+/* PHONE MODEL SELECTORS */
+
+.test-card label {
+    display: block;
+    color: #c4b5fd;
+    font-size: 12px;
+    margin: 12px 0 7px;
+}
+
+.test-card select {
+    width: 100%;
+    padding: 12px;
+    background: #211638;
+    color: white;
+    border: 1px solid #6941a5;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    outline: none;
+}
+
+.test-card select:focus {
+    border-color: #c084fc;
+}
+
+.test-card select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.battery-info {
+    border: 1px solid #49316c;
+}
+
+#capacityValue {
+    color: #c084fc;
+    font-size: 25px;
+}
