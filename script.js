@@ -1,5 +1,142 @@
 
 // =====================================
+// PHONE MODEL DATABASE
+// =====================================
+
+const phoneModels = {
+   
+apple: {
+    // iPhone 6 Series
+    "iPhone 6": 1810,
+    "iPhone 6 Plus": 2915,
+
+    // iPhone 6s Series
+    "iPhone 6s": 1715,
+    "iPhone 6s Plus": 2750,
+
+    // iPhone SE Series
+    "iPhone SE (1st Generation)": 1624,
+    "iPhone SE (2nd Generation)": 1821,
+    "iPhone SE (3rd Generation)": 2018,
+
+    // iPhone 7 Series
+    "iPhone 7": 1960,
+    "iPhone 7 Plus": 2900,
+
+    // iPhone 8 Series
+    "iPhone 8": 1821,
+    "iPhone 8 Plus": 2691,
+
+    // iPhone X Series
+    "iPhone X": 2716,
+    "iPhone XR": 2942,
+    "iPhone XS": 2658,
+    "iPhone XS Max": 3174,
+
+    // iPhone 11 Series
+    "iPhone 11": 3110,
+    "iPhone 11 Pro": 3046,
+    "iPhone 11 Pro Max": 3969,
+
+    // iPhone 12 Series
+    "iPhone 12 mini": 2227,
+    "iPhone 12": 2815,
+    "iPhone 12 Pro": 2815,
+    "iPhone 12 Pro Max": 3687,
+
+    // iPhone 13 Series
+    "iPhone 13 mini": 2406,
+    "iPhone 13": 3227,
+    "iPhone 13 Pro": 3095,
+    "iPhone 13 Pro Max": 4352,
+
+    // iPhone 14 Series
+    "iPhone 14": 3279,
+    "iPhone 14 Plus": 4325,
+    "iPhone 14 Pro": 3200,
+    "iPhone 14 Pro Max": 4323,
+
+    // iPhone 15 Series
+    "iPhone 15": 3349,
+    "iPhone 15 Plus": 4383,
+    "iPhone 15 Pro": 3274,
+    "iPhone 15 Pro Max": 4422,
+
+    // iPhone 16 Series
+    "iPhone 16": 3561,
+    "iPhone 16 Plus": 4674,
+    "iPhone 16 Pro": 3582,
+    "iPhone 16 Pro Max": 4685
+},
+
+
+    samsung: {
+        "Galaxy S25": 4000,
+        "Galaxy S25+": 4900,
+        "Galaxy S25 Ultra": 5000
+    },
+
+    google: {
+        "Pixel 9": 4700,
+        "Pixel 9 Pro XL": 5060
+    }
+};
+
+// Populate model dropdown
+
+function populatePhoneModels() {
+    const brand = document.getElementById("phoneBrand").value;
+    const modelSelect = document.getElementById("phoneModel");
+
+    modelSelect.innerHTML =
+        '<option value="">Select your model</option>';
+
+    if (!brand) {
+        modelSelect.disabled = true;
+        showSelectedCapacity();
+        return;
+    }
+
+    modelSelect.disabled = false;
+
+    Object.keys(phoneModels[brand]).forEach(model => {
+        const option = document.createElement("option");
+
+        option.value = model;
+        option.textContent = model;
+
+        modelSelect.appendChild(option);
+    });
+
+    showSelectedCapacity();
+}
+
+// Display advertised capacity
+
+function showSelectedCapacity() {
+    const brand = document.getElementById("phoneBrand").value;
+    const model = document.getElementById("phoneModel").value;
+
+    const capacityValue = document.getElementById("capacityValue");
+    const capacityDetails = document.getElementById("capacityDetails");
+
+    if (!brand || !model || !phoneModels[brand][model]) {
+        capacityValue.textContent = "Not selected";
+        capacityDetails.textContent =
+            "Choose your phone model to see its advertised capacity.";
+        return;
+    }
+
+    const capacity = phoneModels[brand][model];
+
+    capacityValue.textContent =
+        capacity.toLocaleString() + " mAh";
+
+    capacityDetails.textContent =
+        model + " advertised typical battery capacity.";
+}
+
+// =====================================
 // PHONECHECK - MAIN JAVASCRIPT
 // =====================================
 
