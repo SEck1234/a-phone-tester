@@ -141,25 +141,56 @@
                     <audio id="audioPlayback" controls></audio>
                 </div>
 
-                <!-- BATTERY -->
-                <div class="test-card">
-                    <div class="card-icon green-bg">🔋</div>
-                    <div class="card-top">
-                        <h3>Battery Information</h3>
-                        <span class="badge" id="batteryStatus">Not Tested</span>
-                    </div>
-                    <p>Check the battery information available to your browser.</p>
-                    <div class="battery-info">
-                        <div class="battery-number" id="batteryLevel">--%</div>
-                        <div class="battery-bar">
-                            <div id="batteryFill"></div>
-                        </div>
-                        <p id="batteryDetails">Waiting for test...</p>
-                    </div>
-                    <button onclick="testBattery()" class="test-btn">
-                        Check Battery
-                    </button>
-                </div>
+               
+<!-- BATTERY DIAGNOSTICS -->
+<div class="test-card">
+    <div class="card-icon green-bg">🔋</div>
+
+    <div class="card-top">
+        <h3>Battery Diagnostics</h3>
+        <span class="badge" id="batteryStatus">Not Tested</span>
+    </div>
+
+    <p>Select your phone to look up its advertised battery capacity.</p>
+
+    <label for="phoneBrand">Phone Brand</label>
+    <select id="phoneBrand" onchange="populatePhoneModels()">
+        <option value="">Select brand</option>
+        <option value="apple">Apple iPhone</option>
+        <option value="samsung">Samsung</option>
+        <option value="google">Google Pixel</option>
+    </select>
+
+    <label for="phoneModel">Phone Model</label>
+    <select id="phoneModel" onchange="showSelectedCapacity()" disabled>
+        <option value="">Choose a brand first</option>
+    </select>
+
+    <div class="battery-info">
+        <div class="battery-number" id="batteryLevel">--%</div>
+
+        <div class="battery-bar">
+            <div id="batteryFill"></div>
+        </div>
+
+        <p id="batteryDetails">Live battery information not checked.</p>
+    </div>
+
+    <div class="battery-info">
+        <p>ADVERTISED BATTERY CAPACITY</p>
+        <div class="battery-number" id="capacityValue">
+            Select a phone
+        </div>
+        <p id="capacityDetails">
+            Your phone's advertised battery size will appear here.
+        </p>
+    </div>
+
+    <button onclick="testBattery()" class="test-btn">
+        Check Live Battery
+    </button>
+</div>
+
 
                 <!-- INTERNET -->
                 <div class="test-card">
