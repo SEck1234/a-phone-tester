@@ -1279,3 +1279,56 @@ h1 {
     border-color: #ddd;
   }
 }
+
+/* Multi-touch test */
+.multitouch-test {
+  margin-top: 18px;
+}
+
+.multitouch-test > p,
+.touch-help {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.multitouch-pad {
+  align-items: center;
+  background:
+    radial-gradient(circle at center, #8d63d52b, transparent 65%),
+    #171221;
+  border: 1px dashed #8e69c4;
+  border-radius: 12px;
+  color: var(--purple-light);
+  display: flex;
+  justify-content: center;
+  min-height: 115px;
+  margin-top: 10px;
+  padding: 15px;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.multitouch-pad.multitouch-success {
+  background: #23513f;
+  border-color: var(--green);
+  color: white;
+}
+
+.multitouch-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 9px;
+}
+
+.multitouch-stats span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.multitouch-stats strong {
+  color: var(--purple-light);
+}
