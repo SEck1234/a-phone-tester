@@ -2,269 +2,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhoneCheck - Phone Diagnostics</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d18">
+  <title>PhoneCheck | Device Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">P</span>
+        <span>Phone<span class="brand-light">Check</span></span>
+      </a>
 
-    <header>
-        <div class="logo">
-            <span class="logo-icon">✦</span>
-            PhoneCheck
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#dashboard">
+          <span class="nav-icon">◫</span> Dashboard
+        </a>
+        <a class="nav-link" href="#diagnostics">
+          <span class="nav-icon">⌁</span> Device tests
+        </a>
+        <a class="nav-link" href="#device">
+          <span class="nav-icon">▣</span> Device information
+        </a>
+        <a class="nav-link" href="#history">
+          <span class="nav-icon">◷</span> Test history
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-icon">✦</div>
+          <strong>Device health, made simple.</strong>
+          <p>Run quick checks and understand what your browser can detect.</p>
         </div>
-        <div class="online-status">
-            <span class="status-dot"></span>
-            Diagnostic Center
+        <div class="sidebar-footer">PHONECHECK <span>VERSION 2.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark">P</span>
+          <strong>PhoneCheck</strong>
         </div>
-    </header>
+        <div class="breadcrumb">Workspace <span>/</span> Dashboard</div>
+        <div class="topbar-right">
+          <span class="system-indicator"></span>
+          <span class="system-label">Browser diagnostics</span>
+        </div>
+      </header>
 
-    <main>
-        <section class="hero">
-            <div class="tag">PHONE DIAGNOSTICS</div>
-            <h1>Is your phone<br><span>working properly?</span></h1>
-            <p>Run simple tests to check your phone's hardware
-               and connection.</p>
+      <section class="page-content" id="dashboard">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">DEVICE OVERVIEW</div>
+            <h1>Device diagnostics</h1>
+            <p class="subtitle">Check your phone's features and review diagnostic results.</p>
+          </div>
+          <button class="button button-primary" id="runAllButton">
+            <span>▶</span> Run all tests
+          </button>
+        </div>
 
-            <div class="hero-buttons">
-                <button class="primary-btn" onclick="runQuickChecks()">
-                    Run Quick Checks →
-                </button>
-                <button class="secondary-btn" onclick="resetTests()">
-                    Reset Tests
-                </button>
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <div class="hero-tag"><span class="pulse-dot"></span> DIAGNOSTIC CENTER</div>
+            <h2>Your device.<br><span>Under the microscope.</span></h2>
+            <p>Run simple browser-based checks to see which device features are available and working.</p>
+            <a class="hero-link" href="#diagnostics">Explore diagnostic tests <span>→</span></a>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="phone-illustration">
+              <div class="phone-camera"></div>
+              <div class="phone-screen">
+                <div class="screen-glow"></div>
+                <div class="screen-symbol">✓</div>
+                <div class="screen-line"></div>
+                <div class="screen-line short"></div>
+                <div class="screen-bars"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
             </div>
+            <div class="floating-chip chip-top">✦ Smart diagnostics</div>
+            <div class="floating-chip chip-bottom"><span class="chip-check">✓</span> Ready to test</div>
+          </div>
         </section>
 
-        <section class="summary">
-            <div class="summary-card">
-                <div class="summary-number" id="totalTests">6</div>
-                <div class="summary-label">Total Tests</div>
-            </div>
-
-            <div class="summary-card">
-                <div class="summary-number green" id="passedTests">0</div>
-                <div class="summary-label">Passed</div>
-            </div>
-
-            <div class="summary-card">
-                <div class="summary-number orange" id="pendingTests">6</div>
-                <div class="summary-label">Not Tested</div>
-            </div>
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Tests completed</span><span class="stat-icon purple">✓</span></div>
+            <div class="stat-number" id="completedCount">0 <small>/ 7</small></div>
+            <div class="stat-foot">Diagnostic checks finished</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Passed</span><span class="stat-icon green">↗</span></div>
+            <div class="stat-number" id="passedCount">0</div>
+            <div class="stat-foot">Successful checks</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Needs attention</span><span class="stat-icon amber">!</span></div>
+            <div class="stat-number" id="attentionCount">0</div>
+            <div class="stat-foot">Failed checks</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Remaining</span><span class="stat-icon neutral">◷</span></div>
+            <div class="stat-number" id="remainingCount">7</div>
+            <div class="stat-foot">Checks not yet completed</div>
+          </article>
         </section>
 
-        <section class="test-section">
-            <div class="section-heading">
-                <div>
-                    <h2>Diagnostic Tests</h2>
-                    <p>Choose a test to check your device.</p>
-                </div>
-                <span class="test-count">6 TESTS</span>
+        <section class="content-section" id="diagnostics">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">HARDWARE & CONNECTIVITY</div>
+              <h2>Diagnostic tests</h2>
+              <p class="section-description">Select a test to check an individual feature.</p>
             </div>
+            <button class="button button-outline" id="resetButton">↻ Reset tests</button>
+          </div>
 
-            <div class="test-grid">
-
-                <!-- SPEAKER -->
-                <div class="test-card">
-                    <div class="card-icon blue">🔊</div>
-                    <div class="card-top">
-                        <h3>Speaker Test</h3>
-                        <span class="badge" id="speakerStatus">Not Tested</span>
-                    </div>
-                    <p>Play a sound to check whether your speakers are working.</p>
-                    <button onclick="testSpeaker()" class="test-btn">
-                        Play Sound
-                    </button>
-                </div>
-
-                <!-- TOUCHSCREEN -->
-                <div class="test-card">
-                    <div class="card-icon purple">👆</div>
-                    <div class="card-top">
-                        <h3>Touchscreen Test</h3>
-                        <span class="badge" id="touchStatus">Not Tested</span>
-                    </div>
-                    <p>Touch every square to check your screen's responsiveness.</p>
-                    <div class="touch-grid" id="touchGrid">
-                        <button class="touch-square" aria-label="Touch area 1"></button>
-                        <button class="touch-square" aria-label="Touch area 2"></button>
-                        <button class="touch-square" aria-label="Touch area 3"></button>
-                        <button class="touch-square" aria-label="Touch area 4"></button>
-                        <button class="touch-square" aria-label="Touch area 5"></button>
-                        <button class="touch-square" aria-label="Touch area 6"></button>
-                        <button class="touch-square" aria-label="Touch area 7"></button>
-                        <button class="touch-square" aria-label="Touch area 8"></button>
-                        <button class="touch-square" aria-label="Touch area 9"></button>
-                    </div>
-                    <div class="touch-progress" id="touchProgress">
-                        0 / 9 areas tested
-                    </div>
-                    <button onclick="resetTouch()" class="test-btn">
-                        Reset Touch Test
-                    </button>
-                </div>
-
-                <!-- CAMERA -->
-                <div class="test-card">
-                    <div class="card-icon pink">📷</div>
-                    <div class="card-top">
-                        <h3>Camera Test</h3>
-                        <span class="badge" id="cameraStatus">Not Tested</span>
-                    </div>
-                    <p>Open your camera to check if it can capture video.</p>
-                    <video id="cameraPreview" autoplay playsinline muted></video>
-                    <button onclick="testCamera()" class="test-btn">
-                        Start Camera
-                    </button>
-                    <button onclick="stopCamera()" class="stop-btn">
-                        Stop Camera
-                    </button>
-                </div>
-
-                <!-- MICROPHONE -->
-                <div class="test-card">
-                    <div class="card-icon orange">🎤</div>
-                    <div class="card-top">
-                        <h3>Microphone Test</h3>
-                        <span class="badge" id="micStatus">Not Tested</span>
-                    </div>
-                    <p>Record a short audio sample and play it back.</p>
-                    <div class="mic-controls">
-                        <button onclick="startRecording()" class="test-btn">
-                            Start Recording
-                        </button>
-                        <button onclick="stopRecording()" class="stop-btn">
-                            Stop Recording
-                        </button>
-                    </div>
-                    <audio id="audioPlayback" controls></audio>
-                </div>
-
-               
-<!-- BATTERY DIAGNOSTICS -->
-<div class="test-card">
-    <div class="card-icon green-bg">🔋</div>
-
-    <div class="card-top">
-        <h3>Battery Diagnostics</h3>
-        <span class="badge" id="batteryStatus">Not Tested</span>
-    </div>
-
-    <p>Select your phone to look up its advertised battery capacity.</p>
-
-    <label for="phoneBrand">Phone Brand</label>
-    <select id="phoneBrand" onchange="populatePhoneModels()">
-        <option value="">Select brand</option>
-        <option value="apple">Apple iPhone</option>
-        <option value="samsung">Samsung</option>
-        <option value="google">Google Pixel</option>
-    </select>
-
-    <label for="phoneModel">Phone Model</label>
-    <select id="phoneModel" onchange="showSelectedCapacity()" disabled>
-        <option value="">Choose a brand first</option>
-    </select>
-
-    <div class="battery-info">
-        <div class="battery-number" id="batteryLevel">--%</div>
-
-        <div class="battery-bar">
-            <div id="batteryFill"></div>
-        </div>
-
-        <p id="batteryDetails">Live battery information not checked.</p>
-    </div>
-
-    <div class="battery-info">
-        <p>ADVERTISED BATTERY CAPACITY</p>
-        <div class="battery-number" id="capacityValue">
-            Select a phone
-        </div>
-        <p id="capacityDetails">
-            Your phone's advertised battery size will appear here.
-        </p>
-    </div>
-
-    <button onclick="testBattery()" class="test-btn">
-        Check Live Battery
-    </button>
-</div>
-
-
-                <!-- INTERNET -->
-                <div class="test-card">
-                    <div class="card-icon cyan">🌐</div>
-                    <div class="card-top">
-                        <h3>Internet Test</h3>
-                        <span class="badge" id="internetStatus">Not Tested</span>
-                    </div>
-                    <p>Check whether your device can connect to the internet.</p>
-                    <div class="internet-info" id="internetInfo">
-                        Connection not checked
-                    </div>
-                    <button onclick="testInternet()" class="test-btn">
-                        Test Connection
-                    </button>
-                </div>
-
+          <div class="progress-panel">
+            <div class="progress-info">
+              <div>
+                <strong>Overall progress</strong>
+                <p id="progressText">0 of 7 tests completed</p>
+              </div>
+              <strong class="progress-percent" id="progressPercent">0%</strong>
             </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+
+          <div class="tests-grid">
+            <article class="test-card" data-test="speaker">
+              <div class="test-card-top">
+                <div class="test-icon icon-purple">♫</div>
+                <span class="status-pill pending" id="status-speaker">Not tested</span>
+              </div>
+              <h3>Speaker test</h3>
+              <p>Play a short tone to check whether your device produces sound.</p>
+              <div class="test-card-bottom">
+                <span class="test-category">AUDIO</span>
+                <button class="text-button" data-run="speaker">Run test <span>→</span></button>
+              </div>
+            </article>
+
+            <article class="test-card" data-test="touch">
+              <div class="test-card-top">
+                <div class="test-icon icon-violet">⌗</div>
+                <span class="status-pill pending" id="status-touch">Not tested</span>
+              </div>
+              <h3>Touchscreen test</h3>
+              <p>Tap every tile to check whether the screen registers touch input.</p>
+              <div class="test-card-bottom">
+                <span class="test-category">DISPLAY</span>
+                <button class="text-button" data-run="touch">Run test <span>→</span></button>
+              </div>
+            </article>
+
+            <article class="test-card" data-test="camera">
+              <div class="test-card-top">
+                <div class="test-icon icon-pink">▣</div>
+                <span class="status-pill pending" id="status-camera">Not tested</span>
+              </div>
+              <h3>Camera test</h3>
+              <p>Request camera access and show a live preview when supported.</p>
+              <div class="test-card-bottom">
+                <span class="test-category">CAMERA</span>
+                <button class="text-button" data-run="camera">Run test <span>→</span></button>
+              </div>
+            </article>
+
+            <article class="test-card" data-test="microphone">
+              <div class="test-card-top">
+                <div class="test-icon icon-blue">◖</div>
+                <span class="status-pill pending" id="status-microphone">Not tested</span>
+              </div>
+              <h3>Microphone test</h3>
+              <p>Record a short audio sample and play it back to check microphone access.</p>
+              <div class="test-card-bottom">
+                <span class="test-category">AUDIO</span>
+                <button class="text-button" data-run="microphone">Run test <span>→</span></button>
+              </div>
+            </article>
+
+            <article class="test-card" data-test="battery">
+              <div class="test-card-top">
+                <div class="test-icon icon-green">▰</div>
+                <span class="status-pill pending" id="status-battery">Not tested</span>
+              </div>
+              <h3>Battery information</h3>
+              <p>View battery level and charging information if your browser provides it.</p>
+              <div class="test-card-bottom">
+                <span class="test-category">BATTERY</span>
+                <button class="text-button" data-run="battery">Run test <span>→</span></button>
+              </div>
+            </article>
+
+            <article class="test-card" data-test="internet">
+              <div class="test-card-top">
+                <div class="test-icon icon-cyan">⌁</div>
+                <span class="status-pill pending" id="status-internet">Not tested</span>
+              </div>
+              <h3>Internet test</h3>
+              <p>Check whether the browser can reach an online connection test.</p>
+              <div class="test-card-bottom">
+                <span class="test-category">CONNECTIVITY</span>
+                <button class="text-button" data-run="internet">Run test <span>→</span></button>
+              </div>
+            </article>
+
+            <article class="test-card" data-test="charging">
+              <div class="test-card-top">
+                <div class="test-icon icon-orange">ϟ</div>
+                <span class="status-pill pending" id="status-charging">Not tested</span>
+              </div>
+              <h3>Charging status</h3>
+              <p>Check whether the browser reports that the device is charging.</p>
+              <div class="test-card-bottom">
+                <span class="test-category">POWER</span>
+                <button class="text-button" data-run="charging">Run test <span>→</span></button>
+              </div>
+            </article>
+          </div>
         </section>
 
-<!-- CHARGING PORT TEST -->
-<div class="test-card">
-    <div class="card-icon purple">🔌</div>
-
-    <div class="card-top">
-        <h3>Charging Port Test</h3>
-        <span class="badge" id="chargingStatus">Not Tested</span>
-    </div>
-
-    <p>Connect your phone to a charger to check whether charging is detected.</p>
-
-    <div class="internet-info" id="chargingInfo">
-        Waiting for charging test...
-    </div>
-
-    <div class="battery-info">
-        <div class="battery-number" id="chargingLevel">--%</div>
-        <p id="chargingDetails">Battery information unavailable.</p>
-    </div>
-
-    <button onclick="testCharging()" class="test-btn">
-        Test Charging
-    </button>
-</div>
-
-
-        <section class="results-section">
-            <h2>Diagnostic Results</h2>
-            <p id="resultMessage">Complete your tests to see your results.</p>
-
-            <div class="result-bar">
-                <div id="resultProgress"></div>
+        <section class="lower-grid">
+          <article class="panel device-panel" id="device">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">DEVICE PROFILE</div>
+                <h2>Device information</h2>
+              </div>
+              <span class="panel-icon">▣</span>
             </div>
+            <p class="panel-description">Select a model to view its reported battery capacity.</p>
 
-            <div class="result-footer">
-                <span id="resultCount">0 of 6 tests completed</span>
-                <span id="resultPercent">0%</span>
+            <label for="brandSelect">Manufacturer</label>
+            <select id="brandSelect">
+              <option value="apple">Apple</option>
+              <option value="samsung">Samsung</option>
+              <option value="google">Google</option>
+            </select>
+
+            <label for="modelSelect">Phone model</label>
+            <select id="modelSelect"></select>
+
+            <div class="capacity-box">
+              <div>
+                <span class="capacity-label">REPORTED BATTERY CAPACITY</span>
+                <div class="capacity-value" id="capacityValue">— <small>mAh</small></div>
+              </div>
+              <span class="capacity-symbol">▰</span>
             </div>
+            <p class="tiny-note">Model capacity is an advertised or reported specification, not a measurement of your phone's current battery health.</p>
+
+            <div class="device-details">
+              <div><span>Browser</span><strong id="browserInfo">Detecting...</strong></div>
+              <div><span>Platform</span><strong id="platformInfo">Detecting...</strong></div>
+              <div><span>Screen size</span><strong id="screenInfo">Detecting...</strong></div>
+            </div>
+          </article>
+
+          <article class="panel report-panel" id="history">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">YOUR RESULTS</div>
+                <h2>Diagnostic summary</h2>
+              </div>
+              <span class="panel-icon">▤</span>
+            </div>
+            <div class="report-empty" id="reportEmpty">
+              <div class="empty-symbol">◷</div>
+              <strong>No diagnostic results yet</strong>
+              <p>Run a few tests to see your results here.</p>
+            </div>
+            <div class="report-results" id="reportResults" hidden>
+              <div class="report-score">
+                <div class="score-ring" id="scoreRing"><span id="scoreValue">0%</span></div>
+                <div><strong id="reportTitle">Testing in progress</strong><p id="reportSubtitle">Complete tests to build your report.</p></div>
+              </div>
+              <div class="report-list" id="reportList"></div>
+              <button class="button button-primary report-button" id="printButton">Print diagnostic report</button>
+            </div>
+            <div class="history-note">Results are saved in this browser only.</div>
+          </article>
         </section>
 
-        <div class="notice">
-            <strong>Important:</strong> PhoneCheck can test browser-accessible
-            features, but it cannot guarantee your phone's overall hardware
-            health. Battery health and some advanced hardware diagnostics
-            require manufacturer tools.
-        </div>
+        <footer class="page-footer">
+          <span>© 2026 PhoneCheck</span>
+          <span>Browser-based diagnostics · Not a certified hardware inspection</span>
+        </footer>
+      </section>
     </main>
+  </div>
 
-    <footer>
-        <div class="logo">✦ PhoneCheck</div>
-        <p>Simple phone diagnostics. Made for everyone.</p>
-        <p>© 2026 PhoneCheck</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
 </body>
 </html>
