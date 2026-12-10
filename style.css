@@ -1383,3 +1383,81 @@ h1 {
   color: var(--purple-light);
 }
 
+/* Premium diagnostic progress section */
+.progress-panel {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid rgba(164, 122, 240, 0.25);
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(164, 122, 240, 0.16),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #211a30, #171220);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.progress-info {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.progress-info strong {
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+.progress-info p {
+  color: #a99db8;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.progress-percent {
+  color: #d4baff !important;
+  font-family: "Manrope", sans-serif;
+  font-size: 28px !important;
+  font-weight: 800;
+  text-shadow: 0 0 18px rgba(164, 122, 240, 0.35);
+}
+
+.progress-track {
+  background: #30263e;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  height: 11px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(
+    90deg,
+    #8054cf,
+    #a47af0,
+    #d2b5ff
+  );
+  border-radius: inherit;
+  height: 100%;
+  box-shadow: 0 0 14px rgba(164, 122, 240, 0.65);
+  transition: width 0.6s cubic-bezier(.22, 1, .36, 1);
+  width: 0;
+}
+
+@media (max-width: 600px) {
+  .progress-panel {
+    padding: 18px;
+  }
+
+  .progress-percent {
+    font-size: 23px !important;
+  }
+}
+
+
