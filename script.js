@@ -305,26 +305,47 @@ async function testSpeaker() {
 // TOUCHSCREEN TEST
 // --------------------------------------------------
 
+
 function testTouchscreen() {
   updateStatus("touch", "running");
 
-  let touched = new Set();
+  const touched = new Set();
+  const activeTouchPointers = new Set();
+  let maximumSimultaneousTouches = 0;
 
   setOutput("touch", `
-    <strong>Tap all 9 tiles:</strong>
+    <strong>Part 1: Tap all 9 tiles</strong>
     <div class="touch-test-area" id="touchGrid">
       ${Array.from({ length: 9 }, (_, index) => `
-        <button class="touch-tile" data-tile="${index}">
+        <button class="touch-tile" type="button" data-tile="${index}">
           ${index + 1}
         </button>
       `).join("")}
     </div>
     <div id="touchProgress">0 of 9 tiles selected</div>
+
+    <div class="multitouch-test">
+      <strong>Part 2: Multi-touch test</strong>
+      <p>Place two or more fingers on the area at the same time, then lift them.</p>
+      <div class="multitouch-pad" id="multitouchPad">
+        <span id="multitouchPrompt">Touch here with multiple fingers</span>
+      </div>
+      <div class="multitouch-stats">
+        <span>Fingers touching now: <strong id="activeTouchCount">0</strong></span>
+        <span>Maximum detected: <strong id="maxTouchCount">0</strong></span>
+      </div>
+    </div>
+
+    <button class="test-action" type="button" id="finishTouchTest">
+      Finish touchscreen test
+    </button>
+    <p class="touch-help">The multi-touch check requires a touchscreen and at least two simultaneous touch points.</p>
   `);
 
   document.querySelectorAll(".touch-tile").forEach(tile => {
     tile.addEventListener("click", () => {
       const number = tile.dataset.tile;
+      if (touched.has(number)) return;
 
       touched.add(number);
       tile.classList.add("done");
@@ -332,15 +353,63 @@ function testTouchscreen() {
 
       $("touchProgress").textContent =
         `${touched.size} of 9 tiles selected`;
-
-      if (touched.size === 9) {
-        updateStatus("touch", "passed");
-        setOutput("touch", "All 9 screen areas registered a tap.");
-        showToast("Touchscreen test completed!");
-      }
     });
   });
+
+  const pad = $("multitouchPad");
+
+  pad.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch") return;
+
+    event.preventDefault();
+    activeTouchPointers.add(event.pointerId);
+
+    maximumSimultaneousTouches = Math.max(
+      maximumSimultaneousTouches,
+      activeTouchPointers.size
+    );
+
+    $("activeTouchCount").textContent = activeTouchPointers.size;
+    $("maxTouchCount").textContent = maximumSimultaneousTouches;
+
+    if (maximumSimultaneousTouches >= 2) {
+      $("multitouchPrompt").textContent = "Multiple touches detected!";
+      pad.classList.add("multitouch-success");
+    }
+  });
+
+  const releasePointer = event => {
+    if (activeTouchPointers.delete(event.pointerId)) {
+      $("activeTouchCount").textContent = activeTouchPointers.size;
+    }
+  };
+
+  pad.addEventListener("pointerup", releasePointer);
+  pad.addEventListener("pointercancel", releasePointer);
+  pad.addEventListener("lostpointercapture", releasePointer);
+
+  $("finishTouchTest").addEventListener("click", () => {
+    const tilesComplete = touched.size === 9;
+    const multitouchComplete = maximumSimultaneousTouches >= 2;
+
+    if (!tilesComplete || !multitouchComplete) {
+      const missing = [];
+      if (!tilesComplete) missing.push("tap all 9 tiles");
+      if (!multitouchComplete) missing.push("detect at least 2 fingers at once");
+
+      showToast(`Please ${missing.join(" and ")} before finishing.`);
+      return;
+    }
+
+    updateStatus("touch", "passed");
+    setOutput(
+      "touch",
+      `Touchscreen test passed. All 9 tiles registered, and ${maximumSimultaneousTouches} simultaneous touch points were detected.`
+    );
+    showToast("Touchscreen and multi-touch test completed!");
+  });
 }
+
 
 // --------------------------------------------------
 // CAMERA TEST
